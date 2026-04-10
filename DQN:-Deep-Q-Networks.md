@@ -1,6 +1,77 @@
 Arguebly the first deep reinforcement learning algorithm (Correct me if I'm wrong!). It's essentially Q-learning, where we approximate Q values (state, action) using deep neural networks. The network is optimized using the td_error, or the fancier `Huber Loss`.  
 It's not clear to me why people use Huber Loss. As of writing this, I was too lazy to dig into it. It's probably numerically more stable (no?). Anyway, DQN has one major limitation, which is its restricted to discrete action spaces. 
 
-Also, why do we perform one update per environment step over a batch? Why not multiple of epochs of batches like PPO? These questions also highlight the limit of my understanding of stochastic optimization principles (haha). 
+Also, why do we perform one update per environment step over a batch? Why not multiple of epochs of batches like PPO? These questions also highlight the limit of my understanding of stochastic optimization principles (haha). Anyways let's go into it
 
-TODO: dive more into the math
+## max Q
+
+The signature sauce of this whole Q-learning fiasco is the **max Q** thing. More explicitly, the greedy action is
+
+$$
+a^* = \arg\max_a Q(s,a)
+$$
+
+and the policy is
+
+$$
+\pi(a \mid s) =
+\begin{cases}
+1 & \text{if } a = a^* \\
+0 & \text{otherwise}
+\end{cases}
+$$
+
+That is the policy. Pretty simple. Pick the action that makes the Q-value the biggest and call it a day.
+
+Now people will tell you that $\max_a Q(s,a)$ is a good estimate of the state value function. Is it though? Well, yes — but only in a specific case, and this is where people start waving their hands around like they explained something deep.
+
+In general, the value of a state is **not** just the max Q-value. It is the expected Q-value under the policy:
+
+$$
+V^\pi(s) := \mathbb{E}_{a \sim \pi(\cdot \mid s)}[Q^\pi(s,a)]
+$$
+
+Since we are in a discrete action setting, this becomes
+
+$$
+V^\pi(s) := \sum_a \pi(a \mid s) Q^\pi(s,a)
+$$
+
+So the state value is really a weighted average over the action-values, where the weights come from the policy.
+
+Now here is the trick. Our policy is not some soft, diplomatic, everybody-gets-a-chance kind of policy. It is greedy. Ruthlessly greedy. It puts all the probability mass on the action with the highest Q-value:
+
+$$
+\pi(a^* \mid s) = 1, \qquad \pi(a \mid s) = 0 \text{ for } a \neq a^*
+$$
+
+So when you plug that into the state value expression, everything dies except the greedy action:
+
+$$
+V^\pi(s) = \sum_a \pi(a \mid s) Q^\pi(s,a) = Q^\pi(s,a^*)
+$$
+
+and since
+
+$$
+a^* = \arg\max_a Q^\pi(s,a)
+$$
+
+we get
+
+$$
+V^\pi(s) = \max_a Q^\pi(s,a)
+$$
+
+So there you have it. Under a **deterministic greedy policy**, the state value is exactly the maximum action-value.
+
+But this is **not true in general**. If your policy is stochastic, then the state value is a weighted average of the Q-values, not just the biggest one. This equality only shows up because, in Q-learning land, we are obsessed with greed.
+
+So this is the philosophy behind Q-learning, a value-based method: learn the action-values, then act like a complete max-value goblin.
+
+How do we make it deep? Well, that is where the next section comes in.
+## Deep Q Networks
+It's in the name, just replace Q with $\hat{Q}$, and you're done. It's that easy. Also, pass in some parameters and give it a name like $\theta$; technically, that's also part of the input as well.  
+
+
+
