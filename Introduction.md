@@ -1,0 +1,5 @@
+This library is dedicated to deep reinforcement learning, built around the JAX ecosystem, including JAX, Flax, Optax, and Orbax. So grab a coffee and enjoy exploring deep reinforcement learning in a clean and welcoming environment.
+
+At its core, deep reinforcement learning is a framework for optimizing artificial neural networks through interaction and feedback. One especially important family of methods is policy gradient methods. A well-known example is Proximal Policy Optimization (PPO), a widely used algorithm in modern reinforcement learning.
+
+Put simply, neural networks are not magical. They are flexible nonlinear functions that map inputs to outputs. What really matters is how we optimize their parameters. In supervised learning, we optimize them using labeled data. In deep reinforcement learning, we optimize them through rewards, trial and error, and sequential decision-making. In that sense, deep learning and deep reinforcement learning can be seen as two closely related sides of the same optimization coin.
