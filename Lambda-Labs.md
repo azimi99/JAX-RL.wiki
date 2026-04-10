@@ -1,0 +1,1 @@
+GPUs aren't cheap. Neither are the experiments. Nevertheless, benchmarking the algorithms here is necessary to make these libraries actually useful. I will be utilizing Lambda Labs for this purpose. I will document my experience with it here. 
