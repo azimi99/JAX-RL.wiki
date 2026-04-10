@@ -1,0 +1,3 @@
+Lambda Labs sucks. No GPU availability.
+
+Trying runpod. Stay tuned ...
