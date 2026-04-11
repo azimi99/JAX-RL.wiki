@@ -71,7 +71,11 @@ So this is the philosophy behind Q-learning, a value-based method: learn the act
 
 How do we make it deep? Well, that is where the next section comes in.
 ## Deep Q Networks
-It's in the name, just replace Q with $\hat{Q}$, and you're done. It's that easy. Also, pass in some parameters and give it a name like $\theta$; technically, that's also part of the input as well.  
+It's in the name, just replace Q with $\hat{Q}$, and you're done. It's that easy. Also, pass in some parameters and give it a name like $\theta$; technically, that's also part of the input as well. So a Deep Q network  can be represented using $\hat{Q}(s,a,\theta)$.
+
+In practice, the implementation threw me off in the beginning. Naturally, I'd imagined the input to the neural network to consist of both the state and action. In essence, some form of concatenation of the two. However, in an implementation I've seen, we think of $a$ as the index and the output dimension of the neural network is set to the number of possible values $a$ can take. So in practice, a deep Q network is one that maps from input space $R^n$ to output space $R^m$ where each value in the output space corresponds to $Q(s,a, \theta)$. I think this is a clever trick and works quite well for descrete action spaces. However it seems to be a trick and a less obvious one nevertheless. Too lazy for it right now but someone should try the naive approach of $s \compose a$ to see if that works. '
+
+## Optimizing Deep Q network
 
 
 
