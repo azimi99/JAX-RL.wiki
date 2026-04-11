@@ -76,6 +76,14 @@ It's in the name, just replace Q with $\hat{Q}$, and you're done. It's that easy
 In practice, the implementation threw me off in the beginning. Naturally, I'd imagined the input to the neural network to consist of both the state and action. In essence, some form of concatenation of the two. However, in an implementation I've seen, we think of $a$ as the index and the output dimension of the neural network is set to the number of possible values $a$ can take. So in practice, a deep Q network is one that maps from input space $R^n$ to output space $R^m$ where each value in the output space corresponds to $Q(s,a, \theta)$. I think this is a clever trick and works quite well for descrete action spaces. However it seems to be a trick and a less obvious one nevertheless. Too lazy for it right now but someone should try the naive approach of $s \compose a$ to see if that works. '
 
 ## Optimizing Deep Q network
+A neural network requires a signal to optimize. Either in the form of maximization or minimization. In good old supervised learning, we tend to minimize an error metric. That is the discrepancy between the label and prediction. In reinforcement learning weirdly enough, we do the same essentially. Error metrics are a bit different here; we use bootstrapping to estimate what the value of a state should be versus what we are predicting it to be. Is that maximizing or minimizing? I'll dig into this a bit later. For now, let's talk about the TD error. 
 
+Let's assume the estimate for the value of the current state is some value $\hat{v}$. Ok let's use the bellman equations now:
+
+$$
+\hat{v}(s) = \E_\pi[ \hat{Q}(s,a;\theta) \pi(a|s)]
+$$
+
+And we know that \pi is a greedy function we talked about previously: ... Incomplete thouht will come back to this
 
 
