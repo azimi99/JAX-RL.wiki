@@ -84,7 +84,9 @@ $$
 \hat{v}(s) = \E_\pi[ \hat{Q}(s,a;\theta) \pi(a|s)]
 $$
 
-And we know that \pi is a greedy function we talked about previously: ... Incomplete thouht will come back to this
+And we know that \pi is a greedy function we talked about previously: ... Incomplete thought will come back to this
+### There's a replay buffer
+It's just a storage container for data. So essentially, it samples data from the buffer for training and not directly from the environment. It's still online, though technically. I personally am not a fan of all this stupid terminology; that's why we invented math! on policy, off policy, online, model-based, model-free blah blah blah! It doesn't matter! How about I say we take actions by selecting greedily? We sample batches from the replay buffer for the policy. Done! Give it whatever fancy label your heart desires. Maybe my opinion on the matter would change in the future. Who knows!
 
 ## Tricks of the trade
 
