@@ -86,4 +86,7 @@ $$
 
 And we know that \pi is a greedy function we talked about previously: ... Incomplete thouht will come back to this
 
+## Tricks of the trade
+
+Having many parallel environments doesn't help much in DQN. Seems to be an issue with SAC as well. Consulted ChatGPT on this and it suggests it may be due to the i.i.d assumption breaking down. Sampling in parallel injects more correlated data into the buffer. Which brings me to my next point, of why do we even need this to be satisfied in the first place? What's so catastrophic about having correlated labels in my dataset? Is this just a party trick that we accepted to work with neural networks?
 
