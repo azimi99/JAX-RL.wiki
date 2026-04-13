@@ -88,7 +88,5 @@ And we know that \pi is a greedy function we talked about previously: ... Incomp
 ### There's a replay buffer
 It's just a storage container for data. So essentially, it samples data from the buffer for training and not directly from the environment. It's still online, though technically. I personally am not a fan of all this stupid terminology; that's why we invented math! on policy, off policy, online, model-based, model-free blah blah blah! It doesn't matter! How about I say we take actions by selecting greedily? We sample batches from the replay buffer for the policy. Done! Give it whatever fancy label your heart desires. Maybe my opinion on the matter would change in the future. Who knows!
 
-## Tricks of the trade
 
-Having many parallel environments doesn't help much in DQN. Seems to be an issue with SAC as well. Consulted ChatGPT on this and it suggests it may be due to the i.i.d assumption breaking down. Sampling in parallel injects more correlated data into the buffer. Which brings me to my next point, of why do we even need this to be satisfied in the first place? What's so catastrophic about having correlated labels in my dataset? Is this just a party trick that we accepted to work with neural networks?
 
